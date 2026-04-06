@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Elyo | Sites web professionnels pour artisans</title>
+<meta name="description" content="Sites web professionnels pour artisans. Design sur mesure, SEO optimisé, livré clé en main. Un prix unique, tout compris.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FAFAF8;--bg2:#F2F1ED;--bg3:#E8E6E1;
+  --dark:#1A1A18;--dark2:#2D2D2A;
+  --text:#1A1A18;--muted:#6B6B65;--muted2:#9C9C95;
+  --accent:#2E5CFF;--accent-d:#1E44CC;
+  --border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.04);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;font-size:17px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:all .4s}
+nav .nav-wrap{max-width:1200px;margin:0 auto;padding:0 40px;transition:all .4s}
+nav .nav-bar{display:flex;align-items:center;justify-content:space-between;transition:all .4s;border-radius:0;padding:0;position:relative}
+nav.scrolled{padding:12px 0}
+nav.scrolled .nav-wrap{padding:0 60px}
+nav.scrolled .nav-bar{background:rgba(250,250,248,.85);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:60px;padding:10px 28px}
+.logo a{font-family:'Manrope',sans-serif;font-size:1.15rem;font-weight:800;color:var(--dark);letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
+.logo a span{color:var(--accent)}
+.nav-center{display:flex;gap:36px;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-center a{color:var(--muted);font-size:.88rem;font-weight:600;text-decoration:none;transition:color .2s}
+.nav-center a:hover{color:var(--dark)}
+.nav-right a{background:var(--dark);color:#fff;padding:11px 28px;border-radius:50px;font-size:.88rem;font-weight:600;text-decoration:none;transition:all .2s}
+.nav-right a:hover{background:var(--dark2);transform:translateY(-1px)}
+.hero{padding:170px 0 0;position:relative}
+.hero-inner{max-width:1200px;margin:0 auto;padding:0 40px;text-align:center}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:36px;animation:fadeUp .7s ease both}
+.hero-tag span{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.hero-tag .line{width:36px;height:1.5px;background:var(--muted2)}
+.hero h1{font-family:'Playfair Display',serif;font-size:5rem;font-weight:800;line-height:1.06;margin-bottom:28px;letter-spacing:-.02em;animation:fadeUp .7s ease .1s both}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:1.3rem;color:var(--muted);line-height:1.7;max-width:580px;margin:0 auto 48px;animation:fadeUp .7s ease .2s both}
+.hero-btns{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;animation:fadeUp .7s ease .3s both}
+.btn-dark{background:var(--dark);color:#fff;padding:18px 44px;border-radius:50px;font-family:'Manrope',sans-serif;font-size:1rem;font-weight:700;border:none;cursor:pointer;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-dark:hover{background:var(--dark2);transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,0,0,.12)}
+.btn-light{background:transparent;color:var(--dark);padding:18px 44px;border-radius:50px;font-family:'Manrope',sans-serif;font-size:1rem;font-weight:700;border:1.5px solid var(--border);cursor:pointer;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-light:hover{border-color:var(--dark);background:rgba(0,0,0,.02)}
+.hero-promise{margin-top:28px;animation:fadeUp .7s ease .35s both}
+.hero-promise span{font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.divider{width:100%;overflow:hidden;line-height:0;margin-top:80px}
+.divider svg{display:block;width:100%;height:60px}
+.divider-reverse{margin-top:0;transform:rotate(180deg)}
+.trust-section{background:var(--bg2);padding:64px 0}
+.trust-inner{max-width:1200px;margin:0 auto;padding:0 40px;display:flex;justify-content:center;gap:24px}
+.trust-item{text-align:center;flex:1;padding:32px 24px;background:var(--bg);border-radius:16px;border:1px solid var(--border2)}
+.trust-item .val{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:var(--dark);line-height:1}
+.trust-item .lbl{font-size:.95rem;color:var(--muted);margin-top:10px;font-weight:500;line-height:1.5}
+section{padding:110px 0}
+.container{max-width:1200px;margin:0 auto;padding:0 40px}
+.section-header{margin-bottom:60px}
+.section-tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--accent);margin-bottom:16px}
+.section-title{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:700;line-height:1.12;letter-spacing:-.01em}
+.section-sub{font-size:1.1rem;color:var(--muted);line-height:1.7;max-width:520px;margin-top:16px}
+.why{background:var(--bg)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.why-stat{background:var(--bg2);border-radius:16px;padding:32px 28px;border:1px solid var(--border2)}
+.why-stat .big{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:800;color:var(--accent);line-height:1}
+.why-stat .desc{font-size:.95rem;color:var(--muted);margin-top:10px;line-height:1.6}
+.why-text h3{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:16px;line-height:1.3}
+.why-text p{font-size:1.05rem;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.why-text p strong{color:var(--dark);font-weight:700}
+.reassurance{background:var(--bg2)}
+.reassurance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.r-card{padding:40px 28px;border-radius:16px;background:var(--bg);border:1px solid var(--border2);transition:all .3s}
+.r-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.06)}
+.r-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:.95rem;font-weight:800}
+.r-icon.i1{background:rgba(46,92,255,.06);color:var(--accent)}
+.r-icon.i2{background:rgba(34,197,94,.06);color:#22C55E}
+.r-icon.i3{background:rgba(168,85,247,.06);color:#A855F7}
+.r-icon.i4{background:rgba(245,158,11,.06);color:#F59E0B}
+.r-card h3{font-size:1.1rem;font-weight:800;margin-bottom:10px}
+.r-card p{font-size:.95rem;color:var(--muted);line-height:1.7}
+.examples-section{background:var(--bg)}
+.examples-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px}
+.examples-arrows{display:flex;gap:10px}
+.examples-arrows button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--dark);font-size:1.2rem}
+.examples-arrows button:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.examples-track-wrap{overflow:hidden}
+.examples-track{display:flex;gap:24px;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.ex-card{min-width:380px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#fff;transition:all .35s;flex-shrink:0}
+.ex-card:hover{transform:translateY(-6px);box-shadow:0 20px 56px rgba(0,0,0,.08)}
+.ex-img{width:100%;height:250px;background:var(--bg2);display:flex;align-items:center;justify-content:center}
+.ex-placeholder{display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--muted2)}
+.ex-placeholder svg{opacity:.35}
+.ex-placeholder span{font-size:.88rem;font-weight:600}
+.ex-info{padding:24px 26px}
+.ex-info .trade{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--accent);margin-bottom:8px}
+.ex-info h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.ex-info p{font-size:.92rem;color:var(--muted);line-height:1.6}
+.steps{background:var(--dark);color:#fff}
+.steps .section-tag{color:rgba(255,255,255,.35)}
+.steps .section-title{color:#fff}
+.steps .section-sub{color:rgba(255,255,255,.4)}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.s-card{padding:44px 34px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);transition:all .3s}
+.s-card:hover{background:rgba(255,255,255,.07);transform:translateY(-3px)}
+.s-num{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:800;color:var(--accent);margin-bottom:18px;line-height:1}
+.s-card h3{font-size:1.15rem;font-weight:800;margin-bottom:12px}
+.s-card p{font-size:.98rem;color:rgba(255,255,255,.4);line-height:1.7}
+.pricing-section{background:var(--bg);text-align:center}
+.p-card{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:24px;padding:60px 52px;position:relative}
+.p-card::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:80px;height:3px;background:var(--accent);border-radius:0 0 4px 4px}
+.p-badge{display:inline-block;background:var(--bg2);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;padding:10px 24px;border-radius:50px;margin-bottom:32px;color:var(--muted)}
+.p-amount{font-family:'Playfair Display',serif;font-size:5.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;line-height:1}
+.p-amount span{font-size:1.1rem;font-weight:400;color:var(--muted);font-family:'Manrope',sans-serif}
+.p-desc{font-size:1.05rem;color:var(--muted);margin-bottom:40px}
+.p-features{text-align:left;margin-bottom:44px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.p-feat{display:flex;align-items:center;gap:12px;font-size:.98rem;font-weight:500}
+.p-feat .ck{width:24px;height:24px;border-radius:50%;background:rgba(46,92,255,.08);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;flex-shrink:0}
+.p-note{font-size:.88rem;color:var(--muted2);margin-top:22px}
+.cta{background:var(--bg2);text-align:center}
+.cta h2{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:700;margin-bottom:18px}
+.cta p{font-size:1.15rem;color:var(--muted);margin-bottom:44px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-wa{background:#22C55E;color:#fff;padding:18px 44px;border-radius:50px;font-family:'Manrope',sans-serif;font-size:1rem;font-weight:700;border:none;cursor:pointer;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-wa:hover{background:#16A34A;transform:translateY(-2px);box-shadow:0 12px 36px rgba(34,197,94,.2)}
+.legal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:200;justify-content:center;align-items:center;padding:40px}
+.legal-overlay.active{display:flex}
+.legal-modal{background:#fff;border-radius:20px;max-width:760px;width:100%;max-height:85vh;overflow-y:auto;padding:48px;position:relative}
+.legal-modal h2{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:24px}
+.legal-modal h3{font-size:1.05rem;font-weight:700;margin:20px 0 8px}
+.legal-modal p{font-size:.92rem;color:var(--muted);line-height:1.8;margin-bottom:12px}
+.legal-close{position:absolute;top:20px;right:24px;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .2s}
+.legal-close:hover{background:var(--bg2)}
+footer{padding:44px 0;border-top:1px solid var(--border)}
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-left p{font-size:.88rem;color:var(--muted2);margin-top:6px}
+.footer-links{display:flex;gap:28px}
+.footer-links a{font-size:.88rem;color:var(--muted2);text-decoration:none;transition:color .2s;cursor:pointer}
+.footer-links a:hover{color:var(--dark)}
+.copyright{width:100%;text-align:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--border)}
+.copyright p{font-size:.82rem;color:var(--muted2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+@media(max-width:1000px){
+  .hero h1{font-size:3.4rem}.section-title{font-size:2.4rem}.reassurance-grid{grid-template-columns:1fr 1fr}
+  .steps-grid{grid-template-columns:1fr}.p-features{grid-template-columns:1fr}
+  .trust-inner{gap:16px;flex-wrap:wrap}.trust-item{min-width:calc(50% - 12px)}
+  .ex-card{min-width:320px}.why-grid{grid-template-columns:1fr;gap:48px}.nav-center{position:static;transform:none}
+}
+@media(max-width:600px){
+  body{font-size:16px}.hero{padding:140px 0 0}.hero h1{font-size:2.6rem}.section-title{font-size:2rem}
+  .cta h2{font-size:2.2rem}.reassurance-grid{grid-template-columns:1fr}.trust-inner{flex-direction:column;gap:12px}
+  .trust-item{min-width:100%}.nav-center{display:none}.p-card{padding:40px 28px}.p-amount{font-size:3.8rem}
+  .examples-header{flex-direction:column;align-items:flex-start;gap:20px}
+  .footer-inner{flex-direction:column;text-align:center}.ex-card{min-width:290px}.why-stats{grid-template-columns:1fr}
+  .legal-modal{padding:28px;margin:20px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="nav-wrap"><div class="nav-bar">
+  <div class="logo"><a href="#top">Studio <span>Elyo</span></a></div>
+  <div class="nav-center"><a href="#why">Pourquoi ?</a><a href="#examples">Réalisations</a><a href="#pricing">Tarif</a></div>
+  <div class="nav-right"><a href="#contact">Nous contacter</a></div>
+</div></div></nav>
+
+<section class="hero" id="top"><div class="hero-inner">
+  <div class="hero-tag"><span class="line"></span><span>Studio Elyo</span><span class="line"></span></div>
+  <h1>Votre site pro,<br><em>clé en main.</em></h1>
+  <p class="hero-sub">On crée des sites web professionnels pour les artisans et commerces locaux qui veulent être visibles sur Google. Design sur mesure, SEO intégré, aucun frais caché.</p>
+  <div class="hero-btns"><a href="#examples" class="btn-dark">Voir nos réalisations →</a><a href="#contact" class="btn-light">Nous contacter</a></div>
+  <div class="hero-promise"><span>Un prix unique, tout compris.</span></div>
+</div><div class="divider"><svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg"><path d="M0,60 C480,0 960,0 1440,60 L1440,60 L0,60 Z" fill="var(--bg2)"/></svg></div></section>
+
+<section class="trust-section" style="padding:64px 0"><div class="trust-inner">
+  <div class="trust-item"><div class="val">890€</div><div class="lbl">Prix unique<br>tout compris</div></div>
+  <div class="trust-item"><div class="val">0€</div><div class="lbl">Aucun frais<br>caché</div></div>
+  <div class="trust-item"><div class="val">1 an</div><div class="lbl">Hébergement<br>offert</div></div>
+  <div class="trust-item"><div class="val">100%</div><div class="lbl">Adapté<br>mobile</div></div>
+</div></section>
+
+<section class="why" id="why"><div class="container"><div class="why-grid">
+  <div class="why-text reveal">
+    <div class="section-tag">Pourquoi un site web</div>
+    <h3>Vos futurs clients vous cherchent en ligne. Est-ce qu'ils vous trouvent ?</h3>
+    <p>Aujourd'hui, <strong>97% des consommateurs</strong> recherchent un artisan ou un commerce local sur Internet avant de prendre contact. Si vous n'avez pas de site, vous êtes invisible pour eux.</p>
+    <p>Vos concurrents qui ont un site <strong>captent ces clients à votre place</strong>. Un site professionnel, c'est la garantie d'être trouvé, de rassurer, et de déclencher l'appel.</p>
+    <p>Votre fiche Google est un bon début. <strong>Un site web, c'est l'étape d'après</strong>, celle qui transforme un visiteur curieux en client qui vous appelle.</p>
+  </div>
+  <div class="why-stats reveal reveal-d1">
+    <div class="why-stat"><div class="big">97%</div><div class="desc">des consommateurs cherchent un artisan en ligne avant d'appeler</div></div>
+    <div class="why-stat"><div class="big">73%</div><div class="desc">des clients jugent la crédibilité d'un commerce sur son site web</div></div>
+    <div class="why-stat"><div class="big">×3</div><div class="desc">plus de demandes de devis avec un site professionnel</div></div>
+    <div class="why-stat"><div class="big">46%</div><div class="desc">des recherches Google sont locales, "plombier près de moi"</div></div>
+  </div>
+</div></div></section>
+
+<section class="reassurance"><div class="container">
+  <div class="section-header"><div class="section-tag">Nos engagements</div><div class="section-title">Tout est inclus,<br>sans mauvaise surprise.</div></div>
+  <div class="reassurance-grid">
+    <div class="r-card reveal"><div class="r-icon i1">€</div><h3>Un prix unique : 890€</h3><p>Pas d'abonnement, pas de frais mensuels. Vous payez une fois, le site est à vous. Point final.</p></div>
+    <div class="r-card reveal reveal-d1"><div class="r-icon i2">⟡</div><h3>Hébergement 1 an offert</h3><p>Domaine personnalisé et hébergement inclus la première année. Renouvellement à prix coûtant ensuite (~50€/an).</p></div>
+    <div class="r-card reveal reveal-d2"><div class="r-icon i3">◈</div><h3>Responsive mobile + SEO</h3><p>Votre site s'affiche parfaitement sur téléphone et tablette. Optimisé pour apparaître dans les résultats Google.</p></div>
+    <div class="r-card reveal reveal-d3"><div class="r-icon i4">✦</div><h3>Un accompagnement dédié</h3><p>On vous accompagne de A à Z. Chaque projet est traité individuellement pour refléter au mieux votre activité et votre identité.</p></div>
+  </div>
+</div></section>
+
+<section class="examples-section" id="examples"><div class="container">
+  <div class="examples-header"><div><div class="section-tag">Réalisations</div><div class="section-title">Ce qu'on a fait<br>pour nos clients.</div></div><div class="examples-arrows"><button onclick="slideExamples(-1)">←</button><button onclick="slideExamples(1)">→</button></div></div>
+  <div class="examples-track-wrap"><div class="examples-track" id="exTrack">
+<div class="ex-card"><div class="ex-img" style="background:#0F1623;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#0F1623;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#fff;letter-spacing:.03em">Durand Électricité</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#F5C400;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(245,196,0,.15);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#F5C400;letter-spacing:.02em">⚡ Intervention urgente 7j/7</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:2px;font-family:serif">Votre électricien</div>
+      <div style="font-size:16px;font-weight:800;color:#F5C400;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">de confiance.</div>
+      <div style="font-size:7px;color:rgba(255,255,255,.5);margin-bottom:12px;line-height:1.5">Dépannage, installation, mise aux normes</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#F5C400;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Appeler maintenant</div>
+        <div style="padding:5px 14px;border:1px solid rgba(255,255,255,.08);border-radius:4px;font-size:6.5px;font-weight:600;color:#fff">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#F5C400">★★★★★</div><span style="font-size:6px;color:rgba(255,255,255,.5)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Électricien</div><h3>Durand Électricité | Lyon</h3><p>Prestations détaillées, bandeau urgence 7j/7, avis clients, formulaire de devis gratuit.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#F7FBFF;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#fff;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.06);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#1a1a1a;letter-spacing:.03em">SOS Plomberie Martin</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#0C72B0;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(12,114,176,.1);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#0C72B0;letter-spacing:.02em">💧 Disponible 24h/24</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#1a1a1a;line-height:1.15;margin-bottom:2px;font-family:serif">Plombier à</div>
+      <div style="font-size:16px;font-weight:800;color:#0C72B0;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">Marseille.</div>
+      <div style="font-size:7px;color:rgba(0,0,0,.45);margin-bottom:12px;line-height:1.5">Fuite, débouchage, installation sanitaire</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#0C72B0;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Demander un devis</div>
+        <div style="padding:5px 14px;border:1px solid rgba(0,0,0,.06);border-radius:4px;font-size:6.5px;font-weight:600;color:#1a1a1a">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#0C72B0">★★★★★</div><span style="font-size:6px;color:rgba(0,0,0,.45)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Plombier</div><h3>SOS Plomberie Martin | Marseille</h3><p>Dépannage urgent, fuite d'eau, installation sanitaire, avis vérifiés, contact direct.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#1A1A2E;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#1A1A2E;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#fff;letter-spacing:.03em">Sécuri'Lock</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#E63946;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(230,57,70,.12);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#E63946;letter-spacing:.02em">🔑 Urgence porte claquée</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:2px;font-family:serif">Votre serrurier</div>
+      <div style="font-size:16px;font-weight:800;color:#E63946;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">de confiance.</div>
+      <div style="font-size:7px;color:rgba(255,255,255,.5);margin-bottom:12px;line-height:1.5">Ouverture, blindage, serrure connectée</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#E63946;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Appeler maintenant</div>
+        <div style="padding:5px 14px;border:1px solid rgba(255,255,255,.08);border-radius:4px;font-size:6.5px;font-weight:600;color:#fff">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#E63946">★★★★★</div><span style="font-size:6px;color:rgba(255,255,255,.5)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Serrurier</div><h3>Sécuri'Lock | Toulouse</h3><p>Ouverture de porte, blindage, changement de serrure, urgence, avis clients.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#F8FAF8;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#fff;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.06);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#1a1a1a;letter-spacing:.03em">Atelier Couleurs</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#2D6A4F;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(45,106,79,.08);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#2D6A4F;letter-spacing:.02em">🎨 Artisan qualifié</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#1a1a1a;line-height:1.15;margin-bottom:2px;font-family:serif">Peintre en bâtiment</div>
+      <div style="font-size:16px;font-weight:800;color:#2D6A4F;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">à Bordeaux.</div>
+      <div style="font-size:7px;color:rgba(0,0,0,.45);margin-bottom:12px;line-height:1.5">Intérieur, extérieur, décoration</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#2D6A4F;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Devis gratuit</div>
+        <div style="padding:5px 14px;border:1px solid rgba(0,0,0,.06);border-radius:4px;font-size:6.5px;font-weight:600;color:#1a1a1a">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#2D6A4F">★★★★★</div><span style="font-size:6px;color:rgba(0,0,0,.45)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Peintre</div><h3>Atelier Couleurs | Bordeaux</h3><p>Peinture intérieure et extérieure, ravalement, décoration, devis gratuit.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#1B1B1B;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#1B1B1B;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#fff;letter-spacing:.03em">Carrel'Expertise</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#C8803A;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(200,128,58,.12);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#C8803A;letter-spacing:.02em">◈ 15 ans d'expérience</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:2px;font-family:serif">Expert carrelage</div>
+      <div style="font-size:16px;font-weight:800;color:#C8803A;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">et faïence.</div>
+      <div style="font-size:7px;color:rgba(255,255,255,.5);margin-bottom:12px;line-height:1.5">Salle de bain, cuisine, terrasse</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#C8803A;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Voir nos réalisations</div>
+        <div style="padding:5px 14px;border:1px solid rgba(255,255,255,.08);border-radius:4px;font-size:6.5px;font-weight:600;color:#fff">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#C8803A">★★★★★</div><span style="font-size:6px;color:rgba(255,255,255,.5)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Carreleur</div><h3>Carrel'Expertise | Nantes</h3><p>Pose de carrelage, faïence, mosaïque, salle de bain, cuisine, sol extérieur.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#FFF8F0;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#fff;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.06);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#1a1a1a;letter-spacing:.03em">Bois & Savoir-Faire</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#8B5E3C;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(139,94,60,.08);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#8B5E3C;letter-spacing:.02em">🪵 Artisan certifié RGE</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#1a1a1a;line-height:1.15;margin-bottom:2px;font-family:serif">Menuisier</div>
+      <div style="font-size:16px;font-weight:800;color:#8B5E3C;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">sur mesure.</div>
+      <div style="font-size:7px;color:rgba(0,0,0,.45);margin-bottom:12px;line-height:1.5">Fenêtres, portes, cuisines, escaliers</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#8B5E3C;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Demander un devis</div>
+        <div style="padding:5px 14px;border:1px solid rgba(0,0,0,.06);border-radius:4px;font-size:6.5px;font-weight:600;color:#1a1a1a">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#8B5E3C">★★★★★</div><span style="font-size:6px;color:rgba(0,0,0,.45)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Menuisier</div><h3>Bois & Savoir-Faire | Rennes</h3><p>Fenêtres, portes, cuisines sur mesure, escaliers, aménagement intérieur.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#0D1520;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#0D1520;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#fff;letter-spacing:.03em">Thermo Solutions</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#FF6B35;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,107,53,.12);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#FF6B35;letter-spacing:.02em">🔥 Dépannage urgent</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:2px;font-family:serif">Chauffagiste</div>
+      <div style="font-size:16px;font-weight:800;color:#FF6B35;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">à Strasbourg.</div>
+      <div style="font-size:7px;color:rgba(255,255,255,.5);margin-bottom:12px;line-height:1.5">Chaudière, PAC, plancher chauffant</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#FF6B35;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Appeler maintenant</div>
+        <div style="padding:5px 14px;border:1px solid rgba(255,255,255,.08);border-radius:4px;font-size:6.5px;font-weight:600;color:#fff">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#FF6B35">★★★★★</div><span style="font-size:6px;color:rgba(255,255,255,.5)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1585595220370-6a99f23b3913?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Chauffagiste</div><h3>Thermo Solutions | Strasbourg</h3><p>Entretien chaudière, installation PAC, dépannage chauffage, devis gratuit.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#F7FAFC;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#fff;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.06);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#1a1a1a;letter-spacing:.03em">Toitures Leroy</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#4A5568;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(74,85,104,.08);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#4A5568;letter-spacing:.02em">🏠 Intervention rapide</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#1a1a1a;line-height:1.15;margin-bottom:2px;font-family:serif">Couvreur</div>
+      <div style="font-size:16px;font-weight:800;color:#4A5568;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">professionnel.</div>
+      <div style="font-size:7px;color:rgba(0,0,0,.45);margin-bottom:12px;line-height:1.5">Toiture, zinguerie, isolation, charpente</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#4A5568;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Devis gratuit</div>
+        <div style="padding:5px 14px;border:1px solid rgba(0,0,0,.06);border-radius:4px;font-size:6.5px;font-weight:600;color:#1a1a1a">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#4A5568">★★★★★</div><span style="font-size:6px;color:rgba(0,0,0,.45)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1632759145351-1d592919f522?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Couvreur</div><h3>Toitures Leroy | Dijon</h3><p>Rénovation toiture, réparation fuite, zinguerie, isolation, devis gratuit.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#2C3E50;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#2C3E50;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#fff;letter-spacing:.03em">Bâti Sud Construction</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#C0392B;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(192,57,43,.12);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#C0392B;letter-spacing:.02em">🧱 Artisan certifié</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:2px;font-family:serif">Maçon qualifié</div>
+      <div style="font-size:16px;font-weight:800;color:#C0392B;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">à Montpellier.</div>
+      <div style="font-size:7px;color:rgba(255,255,255,.5);margin-bottom:12px;line-height:1.5">Construction, rénovation, extension</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#C0392B;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Demander un devis</div>
+        <div style="padding:5px 14px;border:1px solid rgba(255,255,255,.08);border-radius:4px;font-size:6.5px;font-weight:600;color:#fff">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#C0392B">★★★★★</div><span style="font-size:6px;color:rgba(255,255,255,.5)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Maçon</div><h3>Bâti Sud Construction | Montpellier</h3><p>Construction, rénovation, extension, terrasse, clôture, devis gratuit.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#EDF5FC;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#fff;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.06);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#1a1a1a;letter-spacing:.03em">Froid Confort</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#2980B9;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(41,128,185,.08);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#2980B9;letter-spacing:.02em">❄️ Installation et entretien</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#1a1a1a;line-height:1.15;margin-bottom:2px;font-family:serif">Climatisation</div>
+      <div style="font-size:16px;font-weight:800;color:#2980B9;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">et confort.</div>
+      <div style="font-size:7px;color:rgba(0,0,0,.45);margin-bottom:12px;line-height:1.5">Clim, PAC, ventilation, entretien</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#2980B9;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Devis gratuit</div>
+        <div style="padding:5px 14px;border:1px solid rgba(0,0,0,.06);border-radius:4px;font-size:6.5px;font-weight:600;color:#1a1a1a">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#2980B9">★★★★★</div><span style="font-size:6px;color:rgba(0,0,0,.45)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1631545806609-3c480b4c2423?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Climaticien</div><h3>Froid Confort | Nice</h3><p>Installation climatisation, pompe à chaleur, entretien, dépannage.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#162029;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#162029;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#fff;letter-spacing:.03em">Vitr'Express</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(255,255,255,.6)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#1ABC9C;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(26,188,156,.12);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#1ABC9C;letter-spacing:.02em">🪟 Intervention rapide</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:2px;font-family:serif">Vitrier</div>
+      <div style="font-size:16px;font-weight:800;color:#1ABC9C;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">d'urgence.</div>
+      <div style="font-size:7px;color:rgba(255,255,255,.5);margin-bottom:12px;line-height:1.5">Vitrage, double vitrage, miroir, vitrine</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#1ABC9C;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Appeler maintenant</div>
+        <div style="padding:5px 14px;border:1px solid rgba(255,255,255,.08);border-radius:4px;font-size:6.5px;font-weight:600;color:#fff">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#1ABC9C">★★★★★</div><span style="font-size:6px;color:rgba(255,255,255,.5)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(255,255,255,.08)"></div>
+        <span style="font-size:6px;color:rgba(255,255,255,.5)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Vitrier</div><h3>Vitr'Express | Lille</h3><p>Remplacement vitrage, double vitrage, miroir, vitrine, urgence.</p></div></div>
+<div class="ex-card"><div class="ex-img" style="background:#F9F6F1;padding:0;position:relative;overflow:hidden">
+  <div style="width:100%;height:100%;display:flex;flex-direction:column">
+    <div style="height:32px;background:#fff;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.06);flex-shrink:0">
+      <div style="font-size:8px;font-weight:800;color:#1a1a1a;letter-spacing:.03em">Façades Prestige</div>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <div style="width:28px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:22px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:32px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)"></div>
+        <div style="width:44px;height:14px;border-radius:3px;background:#E67E22;margin-left:4px"></div>
+      </div>
+    </div>
+    <div style="flex:1;padding:14px;display:flex;gap:6px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(230,126,34,.08);border-radius:20px;padding:3px 10px;margin-bottom:10px;width:fit-content">
+        <span style="font-size:6.5px;font-weight:700;color:#E67E22;letter-spacing:.02em">✦ Garantie décennale</span>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#1a1a1a;line-height:1.15;margin-bottom:2px;font-family:serif">Ravalement</div>
+      <div style="font-size:16px;font-weight:800;color:#E67E22;line-height:1.15;margin-bottom:8px;font-family:serif;font-style:italic">de façade.</div>
+      <div style="font-size:7px;color:rgba(0,0,0,.45);margin-bottom:12px;line-height:1.5">Ravalement, isolation, crépi, peinture</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="padding:5px 14px;background:#E67E22;border-radius:4px;font-size:6.5px;font-weight:700;color:#fff">Devis gratuit</div>
+        <div style="padding:5px 14px;border:1px solid rgba(0,0,0,.06);border-radius:4px;font-size:6.5px;font-weight:600;color:#1a1a1a">Devis gratuit →</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:3px"><div style="font-size:6px;color:#E67E22">★★★★★</div><span style="font-size:6px;color:rgba(0,0,0,.45)">4.9</span></div>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Intervention rapide</span>
+        <div style="width:1px;height:10px;background:rgba(0,0,0,.06)"></div>
+        <span style="font-size:6px;color:rgba(0,0,0,.45)">Devis gratuit</span>
+      </div>
+    </div><div style="width:180px;flex-shrink:0;border-radius:8px;overflow:hidden;align-self:stretch"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=200&h=280&fit=crop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:8px" alt="" loading="lazy"></div></div>
+  </div>
+</div><div class="ex-info"><div class="trade">Façadier</div><h3>Façades Prestige | Grenoble</h3><p>Ravalement de façade, isolation extérieure, crépi, peinture extérieure.</p></div></div>
+  </div></div>
+</div></section>
+
+<div class="divider"><svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 C480,60 960,60 1440,0 L1440,60 L0,60 Z" fill="var(--dark)"/></svg></div>
+<section class="steps" id="steps" style="padding-top:80px"><div class="container">
+  <div class="section-header" style="text-align:center"><div class="section-tag">Comment ça marche</div><div class="section-title">Votre site en 3 étapes</div><div class="section-sub" style="margin:16px auto 0">Un processus pensé pour vous. On gère tout de A à Z.</div></div>
+  <div class="steps-grid">
+    <div class="s-card reveal"><div class="s-num">01</div><h3>Échange et brief</h3><p>On apprend à connaître votre activité, vos services, votre zone d'intervention. On définit ensemble la direction du projet.</p></div>
+    <div class="s-card reveal reveal-d1"><div class="s-num">02</div><h3>Conception et développement</h3><p>On conçoit un design sur mesure adapté à votre métier. Rédaction des textes, développement du site, optimisation SEO, on s'occupe de tout.</p></div>
+    <div class="s-card reveal reveal-d2"><div class="s-num">03</div><h3>Mise en ligne</h3><p>Votre site est livré, hébergé sur votre propre domaine et visible sur Google. Prêt à recevoir vos futurs clients.</p></div>
+  </div>
+</div></section>
+<div class="divider divider-reverse"><svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 C480,60 960,60 1440,0 L1440,60 L0,60 Z" fill="var(--dark)"/></svg></div>
+
+<section class="pricing-section" id="pricing"><div class="container">
+  <div style="margin-bottom:52px"><div class="section-tag">Tarif</div><div class="section-title">Un prix, zéro surprise.</div><p style="color:var(--muted);max-width:480px;margin:14px auto 0;font-size:1.05rem;line-height:1.7">Tout est inclus dans un paiement unique. Pas d'abonnement, pas de frais cachés.</p></div>
+  <div class="p-card reveal">
+    <div class="p-badge">Offre tout compris</div>
+    <div class="p-amount">890€ <span>TTC</span></div>
+    <div class="p-desc">Paiement unique : le site est à vous, pas de frais récurrents</div>
+    <div class="p-features">
+      <div class="p-feat"><span class="ck">✓</span> Site web professionnel</div>
+      <div class="p-feat"><span class="ck">✓</span> Design sur mesure</div>
+      <div class="p-feat"><span class="ck">✓</span> Responsive mobile et tablette</div>
+      <div class="p-feat"><span class="ck">✓</span> Texte SEO optimisé Google</div>
+      <div class="p-feat"><span class="ck">✓</span> Formulaire de contact / devis</div>
+      <div class="p-feat"><span class="ck">✓</span> Nom de domaine 1 an inclus</div>
+      <div class="p-feat"><span class="ck">✓</span> Hébergement 1 an inclus</div>
+      <div class="p-feat"><span class="ck">✓</span> Accompagnement personnalisé</div>
+    </div>
+    <a href="#contact" class="btn-dark" style="width:100%;justify-content:center;padding:18px;border-radius:12px">Démarrer mon site →</a>
+    <div class="p-note">Renouvellement domaine + hébergement à prix coûtant après la 1ère année (~50€/an)</div>
+  </div>
+</div></section>
+
+<section class="cta" id="contact"><div class="container">
+  <div class="section-tag">Contact</div>
+  <h2>Prêt à être visible<br>en ligne ?</h2>
+  <p>Envoyez-nous un message et recevez votre maquette personnalisée. Sans engagement.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/33768433927" class="btn-wa">💬 Nous écrire sur WhatsApp</a>
+    <a href="mailto:contact@studioelyo.fr" class="btn-light">✉️ contact@studioelyo.fr</a>
+  </div>
+</div></section>
+
+<footer><div class="footer-inner">
+  <div class="footer-left"><div class="logo"><a href="#top">Studio <span>Elyo</span></a></div><p>Sites web professionnels pour artisans</p></div>
+  <div class="footer-links"><a onclick="openLegal('mentions')">Mentions légales</a><a onclick="openLegal('cgv')">CGV</a><a onclick="openLegal('confidentialite')">Confidentialité</a></div>
+  <div class="copyright"><p>© 2026 Studio Elyo. Tous droits réservés.</p></div>
+</div></footer>
+
+<div class="legal-overlay" id="legalOverlay" onclick="if(event.target===this)closeLegal()">
+  <div class="legal-modal">
+    <button class="legal-close" onclick="closeLegal()">✕</button>
+    <div id="legalContent"></div>
+  </div>
+</div>
+
+<script>
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40)});
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+var pos=0;
+var track=document.getElementById('exTrack');
+var cards=track.children;
+var gap=24;
+function slideExamples(dir){var cardW=cards[0].offsetWidth+gap;var maxPos=-(cards.length*cardW-track.parentElement.offsetWidth);pos=Math.min(0,Math.max(maxPos,pos-dir*cardW));track.style.transform='translateX('+pos+'px)'}
+
+var legalData={
+mentions:'<h2>Mentions légales</h2><h3>Éditeur du site</h3><p>Studio Elyo, Micro-entreprise<br>SIRET : [À compléter]<br>Code APE : 7022Z, Conseil pour les affaires et autres conseils de gestion<br>Adresse : [À compléter]<br>Email : contact@studioelyo.fr</p><h3>Responsable de la publication</h3><p>Rémi [Nom], Gérant de Studio Elyo</p><h3>Hébergeur du site</h3><p>Vercel Inc.<br>340 S Lemon Ave #4133, Walnut, CA 91789, USA<br>Site : vercel.com</p><h3>Propriété intellectuelle</h3><p>L\'ensemble du contenu de ce site (textes, images, graphismes, logo, icônes) est la propriété exclusive de Studio Elyo, sauf mention contraire. Toute reproduction, distribution, modification, adaptation, retransmission ou publication de ces éléments est strictement interdite sans l\'accord écrit de Studio Elyo.</p><h3>Données personnelles</h3><p>Les informations recueillies via le formulaire de contact sont destinées uniquement à Studio Elyo et ne sont en aucun cas transmises à des tiers. Conformément au RGPD, vous disposez d\'un droit d\'accès, de modification et de suppression de vos données. Pour exercer ce droit, contactez-nous à contact@studioelyo.fr.</p><h3>Cookies</h3><p>Ce site n\'utilise aucun cookie de tracking ni outil d\'analyse comportementale.</p>',
+
+cgv:'<h2>Conditions Générales de Vente</h2><h3>Article 1. Objet</h3><p>Les présentes conditions générales de vente régissent les relations contractuelles entre Studio Elyo (micro-entreprise, SIRET [À compléter]) et ses clients dans le cadre de la création de sites web.</p><h3>Article 2. Prestations</h3><p>Studio Elyo propose la création de sites web professionnels (sites vitrines) pour artisans et commerces locaux. La prestation comprend : le design et le développement du site, l\'intégration du contenu fourni par le client, l\'optimisation SEO de base, l\'enregistrement du nom de domaine pour une durée d\'un an, et l\'hébergement du site pour une durée d\'un an.</p><h3>Article 3. Tarif et paiement</h3><p>Le tarif de la prestation est de 890€ TTC (TVA non applicable, article 293 B du CGI). Le paiement s\'effectue par virement bancaire ou par tout autre moyen convenu entre les parties. Un acompte de 50% est demandé à la commande, le solde étant dû à la livraison du site.</p><h3>Article 4. Délais de livraison</h3><p>Le délai de livraison est indicatif et dépend de la réactivité du client dans la transmission des éléments nécessaires (photos, textes, coordonnées). Studio Elyo s\'engage à livrer le site dans les meilleurs délais à compter de la réception de l\'ensemble des éléments.</p><h3>Article 5. Obligations du client</h3><p>Le client s\'engage à fournir l\'ensemble des informations et contenus nécessaires à la réalisation du site : photographies, coordonnées, description des services, logo le cas échéant. Le client garantit qu\'il dispose des droits d\'utilisation sur les éléments fournis.</p><h3>Article 6. Propriété</h3><p>À compter du paiement intégral de la prestation, le client devient propriétaire de son site web. Studio Elyo conserve le droit de mentionner la réalisation du site à titre de référence.</p><h3>Article 7. Renouvellement</h3><p>Le nom de domaine et l\'hébergement sont inclus pour une durée d\'un an. Au-delà de cette période, le renouvellement est à la charge du client, à prix coûtant (environ 50€/an). Studio Elyo informera le client avant l\'échéance.</p><h3>Article 8. Droit de rétractation</h3><p>Conformément à l\'article L221-28 du Code de la consommation, le droit de rétractation ne s\'applique pas aux prestations de services pleinement exécutées avant la fin du délai de rétractation et dont l\'exécution a commencé avec l\'accord du client.</p><h3>Article 9. Responsabilité</h3><p>Studio Elyo s\'engage à apporter tout le soin nécessaire à la réalisation de la prestation. La responsabilité de Studio Elyo ne saurait être engagée en cas de dysfonctionnement lié à l\'hébergeur, au registrar du nom de domaine, ou à tout événement de force majeure.</p><h3>Article 10. Litiges</h3><p>En cas de litige, les parties s\'engagent à rechercher une solution amiable. À défaut, le litige sera soumis aux tribunaux compétents.</p><h3>Article 11. Droit applicable</h3><p>Les présentes CGV sont soumises au droit français.</p>',
+
+confidentialite:'<h2>Politique de confidentialité</h2><h3>Responsable du traitement</h3><p>Studio Elyo, Micro-entreprise<br>Email : contact@studioelyo.fr</p><h3>Données collectées</h3><p>Dans le cadre de son activité, Studio Elyo est amenée à collecter les données suivantes : nom, prénom, adresse email, numéro de téléphone, nom de l\'entreprise, adresse postale. Ces données sont collectées lorsque vous nous contactez via le formulaire de contact, par email ou par WhatsApp.</p><h3>Finalité du traitement</h3><p>Les données collectées sont utilisées exclusivement pour répondre à vos demandes de contact, établir des devis, réaliser les prestations commandées, et assurer le suivi client.</p><h3>Durée de conservation</h3><p>Les données sont conservées pour la durée nécessaire à la gestion de la relation commerciale et conformément aux obligations légales (notamment comptables et fiscales). Les données de prospects n\'ayant pas donné suite sont supprimées dans un délai de 3 ans.</p><h3>Partage des données</h3><p>Les données personnelles ne sont en aucun cas vendues, échangées ou louées à des tiers. Elles peuvent être transmises aux prestataires techniques (hébergeur, registrar) dans la stricte mesure nécessaire à la réalisation de la prestation.</p><h3>Vos droits</h3><p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez des droits suivants : droit d\'accès, droit de rectification, droit à l\'effacement, droit à la limitation du traitement, droit d\'opposition, droit à la portabilité des données. Pour exercer ces droits, contactez-nous à contact@studioelyo.fr.</p><h3>Cookies</h3><p>Ce site n\'utilise aucun cookie. Aucun outil de suivi ou d\'analyse n\'est installé.</p><h3>Modification de la politique</h3><p>Studio Elyo se réserve le droit de modifier cette politique de confidentialité. Toute modification sera publiée sur cette page.</p>'
+};
+
+function openLegal(type){document.getElementById('legalContent').innerHTML=legalData[type];document.getElementById('legalOverlay').classList.add('active');document.body.style.overflow='hidden'}
+function closeLegal(){document.getElementById('legalOverlay').classList.remove('active');document.body.style.overflow=''}
+</script>
+</body>
+</html>
